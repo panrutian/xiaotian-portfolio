@@ -1,0 +1,181 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#0b0909">
+  <title>小添同学的网站 · AI 影像与视觉设计</title>
+  <meta name="description" content="我是小添，一名 AI 影像创作者。来看看我的剧情短片、知识动画、创意海报和人像作品。">
+  <link rel="icon" type="image/svg+xml" href="media/xt.svg">
+  <link rel="preload" as="image" href="media/covers/express.webp" fetchpriority="high">
+  <link rel="preload" as="image" href="media/xiaotian.png">
+  <link rel="stylesheet" href="style.css">
+  <script defer src="work.js"></script>
+  <script defer src="site.js"></script>
+</head>
+<body>
+<svg xmlns="http://www.w3.org/2000/svg" class="symbols" aria-hidden="true">
+  <symbol id="upRight" viewBox="0 0 24 24"><path d="M5 19 19 5M5 5h14v14"/></symbol>
+  <symbol id="next" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></symbol>
+  <symbol id="play" viewBox="0 0 24 24"><path stroke="none" fill="currentColor" d="M5.8 4.6a1.55 1.55 0 0 1 2.34-1.33l12 7.4a1.56 1.56 0 0 1 0 2.66l-12 7.4A1.55 1.55 0 0 1 5.8 19.4z"/></symbol>
+  <symbol id="copy" viewBox="0 0 24 24"><rect x="8" y="8" width="12.5" height="13" rx="2"/><path d="M15 5V4a1.5 1.5 0 0 0-1.5-1.5H5A2 2 0 0 0 3 4.5V14a1.5 1.5 0 0 0 1.5 1.5H5"/></symbol>
+  <symbol id="close" viewBox="0 0 24 24"><path d="M5 5l14 14M5 19 19 5"/></symbol>
+  <symbol id="expand" viewBox="0 0 24 24"><path d="M9 4H4v5M15 4h5v5M4 15v5h5m6 0h5v-5"/></symbol>
+  <symbol id="check" viewBox="0 0 24 24"><path d="M4 12l5 5L20 6"/></symbol>
+</svg>
+<a href="#films" class="skip">跳到作品</a>
+<header id="topbar">
+  <div class="bar">
+    <a class="brand" href="#home" aria-label="小添同学的网站，回到首页"><img src="media/xt.svg" width="51" height="36" alt="">小添同学</a>
+    <nav id="nav" aria-label="主导航">
+      <a href="#home" aria-current="location">首页</a>
+      <a href="#films">影像作品</a>
+      <a href="#gallery">视觉画廊</a>
+      <a href="#about">关于我</a>
+    </nav>
+    <div class="actions">
+      <button class="contact-button" data-contact>联系我 <svg><use href="#upRight"/></svg></button>
+      <button id="menu" aria-label="打开菜单" aria-expanded="false" aria-controls="nav"><span></span><span></span></button>
+    </div>
+  </div>
+</header>
+<main>
+  <section id="home" aria-labelledby="intro">
+    <div id="scene" aria-hidden="true" data-active="0">
+      <div class="shot is-active"><img fetchpriority="high" src="media/covers/express.webp" alt=""></div>
+      <div class="shot"><img src="media/covers/water.webp" alt=""></div>
+      <div class="shot"><img src="media/covers/rest.webp" alt=""></div>
+      <div class="fade"></div><div id="motes"></div>
+    </div>
+    <div class="hero-inner wrap">
+      <div class="hero-info">
+        <p class="hello"><i></i>你好，我是</p>
+        <h1 id="intro"><img src="media/xiaotian.png" alt="小添同学" width="2172" height="724" fetchpriority="high"></h1>
+        <p class="tagline">AI 影像创作者，用动画和设计把故事讲清楚。</p>
+        <div class="hero-cta">
+          <button id="show-film" class="primary"><svg><use href="#play"/></svg>播放代表作</button>
+          <button id="film-label" aria-live="polite"><span>爆裂末班车</span><b>00:46</b></button>
+        </div>
+      </div>
+      <div class="hero-bottom">
+        <a class="explore" href="#films"><span><svg class="down"><use href="#next"/></svg></span>向下探索</a>
+        <div class="strip" aria-label="切换代表作" role="group">
+          <div class="strip-count"><span id="shot-number">01</span><i></i>03</div>
+          <div class="thumbs">
+            <button aria-label="展示爆裂末班车" aria-pressed="true"><img src="media/covers/express.webp" alt=""></button>
+            <button aria-label="展示塔柳" aria-pressed="false"><img src="media/covers/water.webp" alt=""></button>
+            <button aria-label="展示休息羞耻症" aria-pressed="false"><img src="media/covers/rest.webp" alt=""></button>
+          </div>
+          <div class="arrows">
+            <button class="circle" aria-label="上一部代表作" id="hero-prev"><svg class="prev"><use href="#next"/></svg></button>
+            <button class="circle" aria-label="下一部代表作" id="hero-next"><svg><use href="#next"/></svg></button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+  <section id="films" class="wrap block" aria-labelledby="film-title">
+    <div class="section-head">
+      <div><p class="kicker">Selected films</p><h2 id="film-title">影像作品</h2></div>
+      <div class="tabs" role="group" aria-label="按类型筛选作品">
+        <button aria-pressed="true" data-filter="featured">精选</button>
+        <button aria-pressed="false" data-filter="story">剧情短片</button>
+        <button aria-pressed="false" data-filter="motion">知识动画</button>
+        <button aria-pressed="false" data-filter="vertical">竖屏短片</button>
+      </div>
+    </div>
+    <div id="shelf" aria-live="polite" aria-label="影片列表"></div>
+    <button id="all-films" aria-expanded="false">全部影像作品 <span>11</span><svg class="down"><use href="#next"/></svg></button>
+  </section>
+  <section id="gallery" class="block" aria-labelledby="gallery-title">
+    <div class="wrap section-head">
+      <div><p class="kicker">Visual gallery</p><h2 id="gallery-title">视觉画廊</h2></div>
+      <div class="arrows">
+        <button class="circle" id="art-prev" aria-label="向前翻看画廊"><svg class="prev"><use href="#next"/></svg></button>
+        <button class="circle" id="art-next" aria-label="向后翻看画廊"><svg><use href="#next"/></svg></button>
+      </div>
+    </div>
+    <div id="art-track" tabindex="0" aria-label="海报与人像，左右滚动，点击看大图"></div>
+    <div class="wrap"><div class="scroll-line"><i></i></div></div>
+  </section>
+  <section id="about" class="block wrap" aria-labelledby="about-title">
+    <div class="story">
+      <p class="kicker">About me</p>
+      <h2 id="about-title">一个小添，<br>两个创作账号。</h2>
+      <p>做《爆裂末班车》时，我用提线木偶表现身不由己。做《凝视之学》时，我把「在意别人的眼光」画成了满屏盯着你的眼睛。</p>
+      <p>一个账号讲故事，一个账号聊生活里的困惑。每次动手前，我都会问自己，观众关掉视频后，还会记得哪个画面？</p>
+    </div>
+    <div class="profiles">
+      <article>
+        <div class="profile-head">
+          <span class="avatar"><img loading="lazy" src="media/account-1.png" alt="汀禾的红发手绘头像"></span>
+          <div><h3>汀禾tinghe</h3><span>抖音 · 动画与二次创作</span></div>
+          <button class="copy-id" data-copy="49451425143" aria-label="复制汀禾的抖音号 49451425143">复制抖音号<svg><use href="#copy"/></svg></button>
+        </div>
+        <div class="stats"><div><strong>52<span>万</span></strong><p>《塞壬小镇》播放</p></div><div><strong>2.4<span>万</span></strong><p>《爆裂末班车》播放</p></div><div><strong>6.1<span>万</span></strong><p>账号获赞</p></div></div>
+      </article>
+      <article>
+        <div class="profile-head">
+          <span class="avatar second"><img loading="lazy" src="media/account-2.png" alt="小添同学的黄色笑脸头像"></span>
+          <div><h3>小添同学学学学</h3><span>抖音 · 心理与学习</span></div>
+          <button class="copy-id" data-copy="39915059828" aria-label="复制小添同学的抖音号 39915059828">复制抖音号<svg><use href="#copy"/></svg></button>
+        </div>
+        <div class="stats"><div><strong>10<span> 部</span></strong><p>已发布作品</p></div><div><strong>1,763</strong><p>账号获赞</p></div><div><strong>479</strong><p>《状态反复》获赞</p></div></div>
+      </article>
+      <small>以上为两个抖音账号的截图数据，非实时更新。</small>
+    </div>
+  </section>
+  <section id="collab" aria-labelledby="contact-title">
+    <div class="wrap">
+      <div class="invitation">
+      <p class="kicker">Get in touch</p>
+      <h2 id="contact-title">你想讲个什么故事？</h2>
+      <p>哪怕只有一句话，也可以发给我。</p>
+      <button class="primary" data-contact>聊聊合作 <svg><use href="#upRight"/></svg></button>
+      </div>
+      <ol class="process" aria-label="合作流程">
+        <li><span>01</span><div><h3>聊清需求</h3><p>先确认受众、使用场景、交付内容和时间。</p></div></li>
+        <li><span>02</span><div><h3>先看方向</h3><p>短片先看分镜，海报先看构图。你认可了，我们再往下做。</p></div></li>
+        <li><span>03</span><div><h3>看稿与交付</h3><p>按约定时间看初稿、集中修改，再按平台要求交付成品。</p></div></li>
+      </ol>
+    </div>
+  </section>
+</main>
+<footer class="wrap"><span>© 2026 小添同学的网站</span><a href="#home">回到顶部 <svg class="up"><use href="#next"/></svg></a></footer>
+<dialog id="movie" class="viewer" aria-labelledby="movie-title">
+  <div class="viewer-body">
+    <div class="viewer-bar">
+      <div class="viewer-title"><h3 id="movie-title"></h3><span id="movie-type"></span></div>
+      <button class="circle" data-close aria-label="关闭播放器"><svg><use href="#close"/></svg></button>
+    </div>
+    <div class="watch">
+      <video id="player" controls playsinline preload="none" aria-labelledby="movie-title"></video>
+      <div class="watch-notes">
+        <p id="movie-note"></p>
+        <div id="chapters" role="group" aria-label="跳转到片中段落"></div>
+      </div>
+    </div>
+    <div class="viewer-end"><button id="movie-back"><svg class="prev"><use href="#next"/></svg>上一部</button><span id="movie-count"></span><button id="movie-next">下一部<svg><use href="#next"/></svg></button></div>
+  </div>
+</dialog>
+<dialog id="art" class="viewer" aria-labelledby="art-title">
+  <div class="viewer-body">
+    <div class="viewer-bar"><div class="viewer-title"><h3 id="art-title"></h3><span id="art-kind"></span></div><button class="circle" data-close aria-label="关闭大图"><svg><use href="#close"/></svg></button></div>
+    <div id="art-frame"><img id="art-image" alt="" tabindex="0" role="button" aria-label="放大或还原作品"></div><p id="art-note"></p>
+    <div class="viewer-end"><button id="picture-back" aria-label="上一张"><svg class="prev"><use href="#next"/></svg>上一张</button><span id="photo-count"></span><button id="picture-next" aria-label="下一张">下一张<svg><use href="#next"/></svg></button></div>
+  </div>
+</dialog>
+<dialog id="contact" aria-labelledby="wechat-title">
+  <div class="contact-inner">
+    <button class="circle" data-close aria-label="关闭联系方式"><svg><use href="#close"/></svg></button>
+    <p class="kicker">Contact</p>
+    <h2 id="wechat-title">加微信，聊聊合作。</h2>
+    <p>在微信里搜索下方号码。可以带上项目用途、喜欢的作品和期望交付时间。</p>
+    <div class="number"><span>微信号</span><strong>15815303046</strong></div>
+    <button class="primary" data-copy="15815303046"><svg><use href="#copy"/></svg>复制微信号</button>
+    <div class="feedback" role="status"></div>
+  </div>
+</dialog>
+<div id="toast" role="status"></div>
+</body>
+</html>
